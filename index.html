@@ -842,3 +842,26 @@ async function deleteBook(id){
   if(error){
     alert("Unable to delete book: "+error.message);
     return;
+}
+
+  await loadBooks();
+  renderAdminBooks();
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  setTimeout(async()=>{
+    currentUser=session?.user||null;
+    await refreshUser();
+  },0);
+});
+
+async function startApp(){
+  await refreshUser();
+  await loadBooks();
+}
+
+startApp();
+</script>
+
+</body>
+</html>
