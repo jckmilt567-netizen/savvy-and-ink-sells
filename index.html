@@ -797,4 +797,31 @@ async function addBook(){
       price_usd:usd===""?null:Number(usd),
       published:true
     });
- 
+ if(error){
+    alert("Unable to add book: "+error.message);
+    return;
+  }
+
+  alert("Book added successfully.");
+  document.getElementById("newTitle").value="";
+  document.getElementById("newDescription").value="";
+  document.getElementById("newKes").value="";
+  document.getElementById("newUsd").value="";
+
+  await loadBooks();
+  renderAdminBooks();
+}
+
+async function renderAdminBooks(){
+  const list=document.getElementById("adminBookList");
+  if(!list)return;
+
+  if(!books.length){
+    list.innerHTML="<p class='small-note'>No published books yet.</p>";
+    return;
+  }
+
+  list.innerHTML=books.map(book=>`
+    <div class="panel">
+      <strong>${escapeHTML(book.title)}</strong>
+      <p>${escapeHTML(book.category||"Book"
