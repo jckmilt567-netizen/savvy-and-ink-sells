@@ -1,83 +1,370 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-192.png">
 <title>Savvy & Ink Sells</title>
+
 <style>
-:root{--navy:#101827;--navy2:#18243a;--gold:#d4ad63;--cream:#f7f3e9;--muted:#aeb8c8;--ink:#172033}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(145deg,var(--navy),#263550);color:white;padding:22px 18px 20px;border-bottom:3px solid var(--gold)}
-.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-weight:900;letter-spacing:-1px;font-size:17px}
-h1{font-size:19px;margin:0;letter-spacing:.2px}.tag{color:#e3c98f;font-size:11px;letter-spacing:2px;margin-top:3px}
-.headerline{display:flex;justify-content:space-between;align-items:center;margin-top:18px}.welcome{font-size:24px;font-weight:800}.sub{color:#c3cada;font-size:13px;margin-top:3px}
-select,button,input{font:inherit}select{background:#263550;color:white;border:1px solid #66738a;border-radius:10px;padding:9px}
-main{padding:17px 16px 90px;max-width:760px;margin:auto}.search{width:100%;padding:14px 15px;border:1px solid #d8d2c4;border-radius:13px;background:white;font-size:15px;outline:none}
-.filters{display:flex;gap:8px;overflow:auto;padding:13px 0 17px}.chip{border:1px solid #d7d0c0;background:white;border-radius:99px;padding:8px 14px;white-space:nowrap;color:#4a5362}.chip.active{background:var(--navy);color:white;border-color:var(--navy)}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}.sectionhead h2{font-size:18px;margin:0}.hint{font-size:12px;color:#778092}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.book{background:white;border:1px solid #e7e1d4;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #1720330b}
-.cover{height:145px;background:linear-gradient(145deg,#18243a,#344765);color:#f0d69c;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;position:relative}
-.cover:before{content:"";position:absolute;inset:9px;border:1px solid #d4ad6380;border-radius:7px}.cover .covertext{z-index:1;font-family:Georgia,serif;font-size:17px;font-weight:bold;line-height:1.25}.cover small{display:block;font:10px system-ui;letter-spacing:2px;margin-top:12px;color:#e6d7b5}
-.bookbody{padding:11px}.booktitle{font-weight:750;font-size:14px;line-height:1.3}.author{color:#798293;font-size:12px;margin-top:4px}.meta{display:flex;justify-content:space-between;align-items:center;margin-top:11px}.price{font-weight:800;color:#8b692b;font-size:13px}.smallbtn{border:0;border-radius:9px;background:var(--navy);color:white;padding:8px 10px;font-size:12px}
-.panel{background:white;border:1px solid #e6dfd1;border-radius:16px;padding:15px;margin-top:18px}.panel h3{margin:0 0 8px;font-size:16px}.panel p{margin:0;color:#667184;font-size:13px;line-height:1.5}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5dfd3;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
-nav button{border:0;background:none;color:#687386;font-size:11px;padding:4px 8px}nav button span{display:block;font-size:19px;margin-bottom:2px}nav button.active{color:#9a742f;font-weight:800}
-.modal{position:fixed;inset:0;background:#0c1422a8;display:none;align-items:flex-end;z-index:10}.sheet{background:var(--cream);border-radius:20px 20px 0 0;padding:22px 18px 30px;width:100%;max-height:85vh;overflow:auto}.sheet h2{margin:0 0 8px}.sheet p{line-height:1.55;color:#596476}.close{float:right;border:0;background:#e9e2d4;border-radius:50%;width:32px;height:32px;font-size:18px}
-.field{width:100%;padding:12px;border:1px solid #d7d0c0;border-radius:10px;background:white;margin:6px 0 12px}.goldbtn{background:var(--gold);color:#1a2230;border:0;border-radius:11px;padding:12px 16px;font-weight:800}.outline{background:white;border:1px solid #c9b98f;color:#665027;border-radius:11px;padding:10px 13px}
-.empty{grid-column:1/-1;text-align:center;color:#7b8492;padding:25px}
-@media(min-width:600px){.cover{height:190px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style></head>
+:root{
+  --navy:#101827;
+  --gold:#d6ad60;
+  --cream:#f7f4ed;
+  --white:#ffffff;
+  --muted:#687386;
+  --border:#e7e1d6;
+  --red:#b83232;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:22px 16px;
+  text-align:center;
+}
+.brand{
+  font-family:Georgia,serif;
+  font-size:27px;
+  font-weight:bold;
+  letter-spacing:.4px;
+}
+.brand span{color:var(--gold)}
+.tagline{
+  color:#d9dce3;
+  font-size:12px;
+  margin-top:7px;
+}
+main{
+  max-width:1050px;
+  margin:auto;
+  padding:18px 14px 95px;
+}
+.hero{
+  background:linear-gradient(135deg,#17243a,#263b58);
+  color:white;
+  padding:27px 20px;
+  border-radius:17px;
+  margin-bottom:20px;
+}
+.hero h1{
+  font-family:Georgia,serif;
+  font-size:27px;
+  margin:0 0 10px;
+}
+.hero p{
+  color:#e0e5ec;
+  line-height:1.6;
+  font-size:14px;
+  margin:0;
+}
+.section-title{
+  font-family:Georgia,serif;
+  font-size:22px;
+  margin:24px 0 13px;
+}
+.tools{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  font-size:14px;
+  background:white;
+  color:var(--navy);
+}
+.tools input{flex:1;min-width:160px}
+.tools select{width:auto;min-width:125px}
+button{
+  border:0;
+  border-radius:9px;
+  padding:11px 15px;
+  font-size:13px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.primary{background:var(--navy);color:white}
+.gold{background:var(--gold);color:#172033}
+.light{background:#eee9df;color:var(--navy)}
+.danger{background:#f8e3e3;color:var(--red)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.book-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:14px;
+}
+.book{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.cover{
+  min-height:135px;
+  background:linear-gradient(140deg,#18243a,#52637c);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  color:white;
+  text-align:center;
+  font-family:Georgia,serif;
+  font-size:21px;
+}
+.book-content{padding:14px;flex:1}
+.book h3{
+  font-family:Georgia,serif;
+  font-size:18px;
+  margin:0 0 7px;
+}
+.book p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  margin:6px 0;
+}
+.price{
+  font-weight:bold;
+  color:#9b742f;
+  margin:12px 0;
+}
+.book-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+}
+.book-actions button{flex:1}
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:17px;
+  margin:14px 0;
+}
+.panel h3{margin-top:0;font-family:Georgia,serif}
+.panel p{
+  margin:0 0 12px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+}
+.field{margin:12px 0}
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:6px;
+}
+textarea{min-height:95px;resize:vertical}
+.status{
+  padding:11px;
+  background:#edf3ed;
+  color:#245b34;
+  border-radius:8px;
+  font-size:13px;
+  margin:12px 0;
+  display:none;
+}
+.error{
+  background:#faeaea;
+  color:#922d2d;
+}
+.empty{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  color:var(--muted);
+  text-align:center;
+  font-size:14px;
+}
+nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+  z-index:5;
+}
+nav button{
+  background:transparent;
+  color:#536075;
+  padding:8px 5px;
+  font-size:11px;
+  flex:1;
+}
+nav button.active{color:#9b742f}
+nav button span{
+  display:block;
+  font-size:18px;
+  margin-bottom:3px;
+}
+.page{display:none}
+.page.active{display:block}
+.small-note{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+}
+footer{
+  text-align:center;
+  padding:20px;
+  color:var(--muted);
+  font-size:12px;
+}
+@media(min-width:700px){
+  main{padding-top:25px}
+  .hero h1{font-size:34px}
+}
+</style>
+</head>
+
 <body>
-<header><div class="brand"><div class="mark">S.I.S.</div><div><h1>SAVVY & INK SELLS</h1><div class="tag">READ • DREAM • GROW</div></div></div>
-<div class="headerline"><div><div class="welcome">Stories worth keeping.</div><div class="sub">A home for independent words and ideas.</div></div><select id="currency" aria-label="Currency"><option value="KES">KES</option><option value="USD">USD</option></select></div></header>
-<main id="app"></main>
-<nav><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="wishlist"><span>♡</span>Wishlist</button><button data-page="library"><span>▤</span>My Library</button><button data-page="studio"><span>✎</span>Author Studio</button></nav>
-<div class="modal" id="modal"><div class="sheet"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
-<script>
-const seed=[
-{id:"kara",title:"Bedazzlement of Kara",category:"Fiction",author:"Jacob",price:350,usd:2.99,desc:"A young woman's courage challenges a village that believes education belongs only to boys. A story about change, dignity and the power of learning."},
-{id:"highschool",title:"A Dreadful Side of Highschool",category:"Fiction",author:"Jacob",price:300,usd:2.49,desc:"A school story exploring friendship, strange behaviour, pressure and the deeper struggles that can hide behind ordinary days."},
-{id:"verses",title:"Midnight Verses",category:"Poetry",author:"Jacob",price:180,usd:1.49,desc:"A collection of reflective poems about emotion, hope, love and growing up."},
-{id:"essays",title:"Notes on Life and Ambition",category:"Essays",author:"Jacob",price:220,usd:1.79,desc:"Short reflections on learning, ambition, resilience and the choices that shape a life."}
-];
-let books=JSON.parse(localStorage.getItem("sis_books")||"null")||seed;
-let wishlist=JSON.parse(localStorage.getItem("sis_wish")||"[]");
-let library=JSON.parse(localStorage.getItem("sis_library")||"[]");
-let page="home",filter="All",currency="KES",query="";
-const money=b=>currency==="KES"?"KSh "+Number(b.price||0).toLocaleString():"$"+Number(b.usd||0).toFixed(2);
-function save(){localStorage.setItem("sis_books",JSON.stringify(books));localStorage.setItem("sis_wish",JSON.stringify(wishlist));localStorage.setItem("sis_library",JSON.stringify(library))}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- let root=document.getElementById("app");
- if(page==="studio"){root.innerHTML=studio();return}
- let list=books.filter(b=>(page!=="wishlist"||wishlist.includes(b.id))&&(page!=="library"||library.includes(b.id))&&(filter==="All"||b.category===filter)&&(`${b.title} ${b.author} ${b.category}`.toLowerCase().includes(query.toLowerCase())));
- root.innerHTML=(page==="home"?`<input class="search" placeholder="Search books, poetry and essays..." value="${esc(query)}" oninput="query=this.value;render()">`:``)+
- `<div class="filters">${["All","Fiction","Poetry","Essays"].map(f=>`<button class="chip ${filter===f?"active":""}" onclick="filter='${f}';render()">${f}</button>`).join("")}</div>
- <div class="sectionhead"><h2>${page==="wishlist"?"Your Wishlist":page==="library"?"Your Library":"Explore the collection"}</h2><span class="hint">${list.length} title(s)</span></div>
- <div class="grid">${list.length?list.map(card).join(""):`<div class="empty">Nothing here yet. ${page==="library"?"Purchased titles will appear here.":"Try another category or search."}</div>`}</div>
- ${page==="home"?`<div class="panel"><h3>Independent stories. One growing library.</h3><p>Discover fiction, poetry and essays by Jacob. Preview a title, save it to your wishlist, or explore the author studio.</p></div>`:""}`;
-}
-function card(b){return `<article class="book"><div class="cover"><div class="covertext">${esc(b.title)}<small>${esc(b.category.toUpperCase())}</small></div></div><div class="bookbody"><div class="booktitle">${esc(b.title)}</div><div class="author">By ${esc(b.author||"Jacob")}</div><div class="meta"><span class="price">${money(b)}</span><button class="smallbtn" onclick="details('${b.id}')">View</button></div></div></article>`}
-function details(id){let b=books.find(x=>x.id===id);if(!b)return;let saved=wishlist.includes(id);document.getElementById("modalContent").innerHTML=`<h2>${esc(b.title)}</h2><div class="hint">${esc(b.category)} · By ${esc(b.author||"Jacob")}</div><p>${esc(b.desc||"A book from Savvy & Ink Sells.")}</p><p><b>${money(b)}</b></p><button class="goldbtn" onclick="preview('${id}')">Read sample</button> <button class="outline" onclick="toggleWish('${id}')">${saved?"Remove from wishlist":"♡ Add to wishlist"}</button><p class="hint">Demo store: checkout and paid downloads are not connected yet.</p>`;openModal()}
-function preview(id){let b=books.find(x=>x.id===id);document.getElementById("modalContent").innerHTML=`<h2>Reading preview</h2><h3>${esc(b.title)}</h3><p>${esc(b.desc||"Sample text will appear here when the manuscript is uploaded.")}</p><p><i>This is a preview. The full manuscript has not yet been uploaded.</i></p><button class="outline" onclick="details('${id}')">Back to book</button>`}
-function toggleWish(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save();details(id);render()}
-function openModal(){document.getElementById("modal").style.display="flex"}function closeModal(){document.getElementById("modal").style.display="none"}
-function studio(){return `<div class="sectionhead"><h2>Author Studio</h2><span class="hint">Jacob · Admin demo</span></div><div class="panel"><h3>Add a book</h3><label>Book title</label><input class="field" id="newTitle" placeholder="Enter title"><label>Category</label><select class="field" id="newCat" style="color:#172033;background:white"><option>Fiction</option><option>Poetry</option><option>Essays</option></select><label>Price in KES</label><input class="field" id="newPrice" type="number" min="0" placeholder="e.g. 300"><label>Short description</label><textarea class="field" id="newDesc" rows="3" placeholder="Describe your book"></textarea><button class="goldbtn" onclick="addBook()">Add to catalogue</button></div><div class="panel"><h3>Catalogue management</h3><p>${books.length} book(s) currently listed on this device. Additions are stored locally in this app demo.</p><div style="margin-top:12px">${books.map(b=>`<p style="padding:8px 0;border-bottom:1px solid #eee">${esc(b.title)} <button class="outline" style="float:right;padding:5px 9px" onclick="deleteBook('${b.id}')">Delete</button></p>`).join("")}</div></div><div class="panel"><h3>Important</h3><p>This studio is a local demonstration, not a secure online admin account. Changes made here are stored only on this device.</p></div>`}
-function addBook(){let title=document.getElementById("newTitle").value.trim(),cat=document.getElementById("newCat").value,price=Number(document.getElementById("newPrice").value||0),desc=document.getElementById("newDesc").value.trim();if(!title){alert("Enter a book title first.");return}books.unshift({id:"b"+Date.now(),title,category:cat,author:"Jacob",price,usd:price/130,desc});save();render()}
-function deleteBook(id){if(confirm("Delete this book from this device's demo catalogue?")){books=books.filter(b=>b.id!==id);save();render()}}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{page=b.dataset.page;filter="All";query="";render()}));
-document.getElementById("currency").addEventListener("change",e=>{currency=e.target.value;render()});
-render();
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
-}
-</script>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<header>
+  <div class="brand">Savvy <span>&</span> Ink Sells</div>
+  <div class="tagline">A home for stories, poetry and ideas</div>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>Discover your next great read.</h1>
+    <p>Explore novels, poetry and essays from Savvy & Ink Sells. Discover stories, save your favourites and build your personal library.</p>
+  </div>
+
+  <div class="tools">
+    <input id="searchBox" placeholder="Search books or authors..." oninput="renderBooks()">
+    <select id="categoryFilter" onchange="renderBooks()">
+      <option value="">All categories</option>
+      <option value="Novel">Novels</option>
+      <option value="Poetry">Poetry</option>
+      <option value="Essay">Essays</option>
+    </select>
+    <select id="currency" onchange="renderBooks()">
+      <option value="KES">KES</option>
+      <option value="USD">USD</option>
+    </select>
+  </div>
+
+  <h2 class="section-title">Explore our books</h2>
+  <div id="bookGrid" class="book-grid">
+    <div class="empty">Loading books...</div>
+  </div>
+</section>
+
+<section id="wishlist" class="page">
+  <h2 class="section-title">My Wishlist</h2>
+  <p class="small-note">Books you have saved for later will appear here.</p>
+  <div id="wishlistGrid" class="book-grid"></div>
+</section>
+
+<section id="library" class="page">
+  <h2 class="section-title">My Library</h2>
+  <p class="small-note">Your purchased books will appear here once a verified payment has been recorded.</p>
+  <div id="libraryGrid" class="book-grid"></div>
+</section>
+
+<section id="studio" class="page">
+  <h2 class="section-title">Author Studio</h2>
+  <div id="studioContent">
+    <div class="panel">
+      <h3>Administrator access</h3>
+      <p>Sign in using the administrator account to manage the bookstore catalogue.</p>
+      <button class="primary" onclick="showPage('account')">Go to Account</button>
+    </div>
+  </div>
+</section>
+
+<section id="account" class="page">
+  <h2 class="section-title">My Account</h2>
+
+  <div id="accountStatus" class="panel">
+    <h3>Welcome</h3>
+    <p>Sign in to access your wishlist and personal library.</p>
+  </div>
+
+  <div id="authForms">
+    <div class="panel">
+      <h3>Sign in</h3>
+      <div class="field">
+        <label>Email address</label>
+        <input id="loginEmail" type="email" placeholder="Your email">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="Your password">
+      </div>
+      <button class="primary" onclick="login()">Sign in</button>
+    </div>
+
+    <div class="panel">
+      <h3>Create a reader account</h3>
+      <div class="field">
+        <label>Display name</label>
+        <input id="registerName" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label>Email address</label>
+        <input id="registerEmail" type="email" placeholder="Your email">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="registerPassword" type="password" placeholder="Create a password">
+      </div>
+      <button class="gold" onclick="register()">Create account</button>
+    </div>
+  </div>
+
+  <div id="accountMessage" class="status"></div>
+</section>
+
+<footer>
+  © <span id="year"></span> Savvy & Ink Sells. All rights reserved.
+  <br>Written and managed by Jacob.
+</footer>
+
+</main>
+
+<nav>
+  <button class="active" data-page="home" onclick="showPage('home')">
+    <span>⌂</span>Home
+  </button>
+  <button data-page="wishlist" onclick="showPage('wishlist')">
+    <span>♡</span>Wishlist
+  </button>
+  <button data-page="library" onclick="showPage('library')">
+    <span>▤</span>Library
+  </button>
+  <button data-page="studio" onclick="showPage('studio')">
+    <span>✎</span>Studio
+  </button>
+  <button data-page="account" onclick="showPage('account')">
+    <span>♙</span>Account
+  </button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const SUPABASE_URL = "https://iceemwonbdfmcmzhsnsc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_aBojqceII2fFtEF1bYqcqQ_zXzDn6Fg";
@@ -87,6 +374,427 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-console.log("Savvy & Ink Sells connected to Supabase!");
-</script>
-</body></html>
+let currentUser = null;
+let currentProfile = null;
+let books = [];
+let wishlistIds = [];
+let purchasedIds = [];
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function showPage(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===page);
+  });
+
+  if(page==="wishlist") loadWishlist();
+  if(page==="library") loadLibrary();
+  if(page==="studio") renderStudio();
+  if(page==="account") renderAccount();
+}
+
+function message(text,isError=false){
+  const el=document.getElementById("accountMessage");
+  el.textContent=text;
+  el.className="status"+(isError?" error":"");
+  el.style.display="block";
+}
+
+function money(book){
+  const currency=document.getElementById("currency").value;
+  const amount=currency==="USD"?book.price_usd:book.price_kes;
+  if(amount===null||amount===undefined||amount==="") return "Price not set";
+  return currency+" "+Number(amount).toLocaleString();
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function bookCard(book){
+  const saved=wishlistIds.includes(book.id);
+  const owned=purchasedIds.includes(book.id);
+
+  return `
+    <article class="book">
+      <div class="cover">${escapeHTML(book.title)}</div>
+      <div class="book-content">
+        <h3>${escapeHTML(book.title)}</h3>
+        <p>By ${escapeHTML(book.author||"Savvy & Ink Sells")}</p>
+        <p>${escapeHTML(book.category||"Book")}</p>
+        <p>${escapeHTML(book.description||"Discover this publication from Savvy & Ink Sells.")}</p>
+        <div class="price">${money(book)}</div>
+        <div class="book-actions">
+          <button class="light" onclick="toggleWishlist('${book.id}')">${saved?"♥ Saved":"♡ Wishlist"}</button>
+          <button class="gold" onclick="bookInfo('${book.id}')">${owned?"In library":"Details"}</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderBooks(){
+  const search=(document.getElementById("searchBox").value||"").toLowerCase();
+  const category=document.getElementById("categoryFilter").value;
+
+  const filtered=books.filter(book=>{
+    const matchesSearch=
+      (book.title||"").toLowerCase().includes(search)||
+      (book.author||"").toLowerCase().includes(search)||
+      (book.description||"").toLowerCase().includes(search);
+
+    const matchesCategory=!category||book.category===category;
+    return matchesSearch&&matchesCategory;
+  });
+
+  document.getElementById("bookGrid").innerHTML=filtered.length
+    ?filtered.map(bookCard).join("")
+    :'<div class="empty">No books found. Please check again later.</div>';
+}
+
+async function loadBooks(){
+  const {data,error}=await supabaseClient
+    .from("books")
+    .select("*")
+    .eq("published",true)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    document.getElementById("bookGrid").innerHTML=
+      '<div class="empty">Unable to load books. Please refresh the page.</div>';
+    console.error(error);
+    return;
+  }
+
+  books=data||[];
+  renderBooks();
+}
+
+async function bookInfo(id){
+  const book=books.find(b=>String(b.id)===String(id));
+  if(!book)return;
+
+  alert(
+    book.title+"\n\n"+
+    "Author: "+(book.author||"Savvy & Ink Sells")+"\n"+
+    "Category: "+(book.category||"Book")+"\n\n"+
+    (book.description||"No description available.")+"\n\n"+
+    "Price: "+money(book)+"\n\n"+
+    "To purchase, please wait for the official payment system to become available."
+  );
+}
+
+async function toggleWishlist(bookId){
+  if(!currentUser){
+    alert("Please sign in before saving books to your wishlist.");
+    showPage("account");
+    return;
+  }
+
+  const exists=wishlistIds.some(id=>String(id)===String(bookId));
+
+  if(exists){
+    const {error}=await supabaseClient
+      .from("wishlist")
+      .delete()
+      .eq("user_id",currentUser.id)
+      .eq("book_id",bookId);
+
+    if(error){alert(error.message);return;}
+    wishlistIds=wishlistIds.filter(id=>String(id)!==String(bookId));
+  }else{
+    const {error}=await supabaseClient
+      .from("wishlist")
+      .insert({user_id:currentUser.id,book_id:bookId});
+
+    if(error){alert(error.message);return;}
+    wishlistIds.push(bookId);
+  }
+
+  renderBooks();
+  if(document.getElementById("wishlist").classList.contains("active"))loadWishlist();
+}
+
+async function loadWishlist(){
+  const grid=document.getElementById("wishlistGrid");
+
+  if(!currentUser){
+    grid.innerHTML='<div class="empty">Please sign in to view your wishlist.</div>';
+    return;
+  }
+
+  const {data,error}=await supabaseClient
+    .from("wishlist")
+    .select("book_id")
+    .eq("user_id",currentUser.id);
+
+  if(error){
+    grid.innerHTML='<div class="empty">Could not load wishlist.</div>';
+    return;
+  }
+
+  wishlistIds=(data||[]).map(item=>item.book_id);
+  const saved=books.filter(book=>wishlistIds.some(id=>String(id)===String(book.id)));
+
+  grid.innerHTML=saved.length
+    ?saved.map(bookCard).join("")
+    :'<div class="empty">Your wishlist is empty. Save a book to see it here.</div>';
+}
+
+async function loadLibrary(){
+  const grid=document.getElementById("libraryGrid");
+
+  if(!currentUser){
+    grid.innerHTML='<div class="empty">Please sign in to view your library.</div>';
+    return;
+  }
+
+  const {data,error}=await supabaseClient
+    .from("purchases")
+    .select("book_id")
+    .eq("user_id",currentUser.id)
+    .eq("payment_status","paid");
+
+  if(error){
+    grid.innerHTML='<div class="empty">Could not load your library.</div>';
+    return;
+  }
+
+  purchasedIds=(data||[]).map(item=>item.book_id);
+  const owned=books.filter(book=>purchasedIds.some(id=>String(id)===String(book.id)));
+
+  grid.innerHTML=owned.length
+    ?owned.map(book=>`
+      <article class="book">
+        <div class="cover">${escapeHTML(book.title)}</div>
+        <div class="book-content">
+          <h3>${escapeHTML(book.title)}</h3>
+          <p>By ${escapeHTML(book.author||"Savvy & Ink Sells")}</p>
+          <p>Purchase recorded.</p>
+          <p class="small-note">Secure reading and download access will be enabled when the manuscript delivery feature is completed.</p>
+        </div>
+      </article>
+    `).join("")
+    :'<div class="empty">You have no purchased books recorded yet.</div>';
+}
+
+async function register(){
+  const name=document.getElementById("registerName").value.trim();
+  const email=document.getElementById("registerEmail").value.trim();
+  const password=document.getElementById("registerPassword").value;
+
+  if(!name||!email||!password){
+    message("Please complete all registration fields.",true);
+    return;
+  }
+
+  if(password.length<6){
+    message("Your password must contain at least 6 characters.",true);
+    return;
+  }
+
+  const {data,error}=await supabaseClient.auth.signUp({
+    email,
+    password,
+    options:{data:{display_name:name}}
+  });
+
+  if(error){
+    message(error.message,true);
+    return;
+  }
+
+  if(data.session){
+    await refreshUser();
+    message("Your account has been created successfully.");
+  }else{
+    message("Registration received. Check your email for a confirmation link, then sign in.");
+  }
+}
+
+async function login(){
+  const email=document.getElementById("loginEmail").value.trim();
+  const password=document.getElementById("loginPassword").value;
+
+  if(!email||!password){
+    message("Enter your email and password.",true);
+    return;
+  }
+
+  const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+
+  if(error){
+    message(error.message,true);
+    return;
+  }
+
+  await refreshUser();
+  message("You are now signed in.");
+}
+
+async function logout(){
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){message(error.message,true);return;}
+
+  currentUser=null;
+  currentProfile=null;
+  wishlistIds=[];
+  purchasedIds=[];
+  renderAccount();
+  renderStudio();
+  message("You have signed out.");
+}
+
+async function refreshUser(){
+  const {data}=await supabaseClient.auth.getUser();
+  currentUser=data.user||null;
+  currentProfile=null;
+
+  if(currentUser){
+    const {data:profile}=await supabaseClient
+      .from("profiles")
+      .select("display_name,role")
+      .eq("id",currentUser.id)
+      .maybeSingle();
+
+    currentProfile=profile||null;
+
+    const {data:saved}=await supabaseClient
+      .from("wishlist")
+      .select("book_id")
+      .eq("user_id",currentUser.id);
+
+    wishlistIds=(saved||[]).map(item=>item.book_id);
+  }
+
+  renderAccount();
+  renderStudio();
+  renderBooks();
+}
+
+function renderAccount(){
+  const status=document.getElementById("accountStatus");
+  const forms=document.getElementById("authForms");
+
+  if(!currentUser){
+    status.innerHTML="<h3>Welcome</h3><p>Sign in or create an account to access your personal features.</p>";
+    forms.style.display="block";
+    return;
+  }
+
+  const displayName=currentProfile?.display_name||currentUser.email;
+
+  status.innerHTML=`
+    <h3>Hello, ${escapeHTML(displayName)}</h3>
+    <p>${escapeHTML(currentUser.email)}</p>
+    <p>Account type: ${currentProfile?.role==="admin"?"Administrator":"Reader"}</p>
+    <button class="danger" onclick="logout()">Sign out</button>
+  `;
+
+  forms.style.display="none";
+}
+
+function renderStudio(){
+  const area=document.getElementById("studioContent");
+
+  if(!currentUser||!currentProfile||currentProfile.role!=="admin"){
+    area.innerHTML=`
+      <div class="panel">
+        <h3>Administrator access</h3>
+        <p>This area is reserved for the authorised administrator.</p>
+        <button class="primary" onclick="showPage('account')">Go to Account</button>
+      </div>`;
+    return;
+  }
+
+  area.innerHTML=`
+    <div class="panel">
+      <h3>Welcome to Author Studio</h3>
+      <p>Add books to the online catalogue. Only the administrator account can manage published books.</p>
+
+      <div class="field">
+        <label>Book title</label>
+        <input id="newTitle" placeholder="Enter book title">
+      </div>
+
+      <div class="field">
+        <label>Author</label>
+        <input id="newAuthor" value="Jacob">
+      </div>
+
+      <div class="field">
+        <label>Category</label>
+        <select id="newCategory">
+          <option value="Novel">Novel</option>
+          <option value="Poetry">Poetry</option>
+          <option value="Essay">Essay</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Description</label>
+        <textarea id="newDescription" placeholder="Write a short description"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Price in KES</label>
+        <input id="newKes" type="number" min="0" placeholder="Example: 300">
+      </div>
+
+      <div class="field">
+        <label>Price in USD</label>
+        <input id="newUsd" type="number" min="0" step="0.01" placeholder="Example: 3">
+      </div>
+
+      <button class="gold" onclick="addBook()">Add book to catalogue</button>
+      <div id="studioMessage" class="status"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Manage published books</h3>
+      <div id="adminBookList"></div>
+    </div>
+  `;
+
+  renderAdminBooks();
+}
+
+async function addBook(){
+  if(!currentUser||currentProfile?.role!=="admin"){
+    alert("Administrator access required.");
+    return;
+  }
+
+  const title=document.getElementById("newTitle").value.trim();
+  const author=document.getElementById("newAuthor").value.trim();
+  const category=document.getElementById("newCategory").value;
+  const description=document.getElementById("newDescription").value.trim();
+  const kes=document.getElementById("newKes").value;
+  const usd=document.getElementById("newUsd").value;
+
+  if(!title){
+    alert("Please enter the book title.");
+    return;
+  }
+
+  const {error}=await supabaseClient
+    .from("books")
+    .insert({
+      title,
+      author,
+      category,
+      description,
+      price_kes:kes===""?null:Number(kes),
+      price_usd:usd===""?null:Number(usd),
+      published:true
+    });
+ 
